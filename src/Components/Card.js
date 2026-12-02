@@ -1,118 +1,31 @@
-import React, { useState, useEffect } from "react";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFacebook, faTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
-import { FaPalette } from 'react-icons/fa';
+import React from 'react';
+import { FaPalette, FaRunning, FaBookOpen, FaMusic, FaGlobe, FaHandsHelping } from 'react-icons/fa';
 
+const offerings = [
+  { icon: FaPalette, title: 'Creative Arts', text: 'Painting, craft and imaginative play that build confidence and expression.', color: '#ff9b24' },
+  { icon: FaRunning, title: 'Sports & Play', text: 'Safe indoor and outdoor activities for coordination, teamwork and fitness.', color: '#00bbae' },
+  { icon: FaBookOpen, title: 'Early Literacy', text: 'Story-led learning that grows vocabulary, listening and early reading skills.', color: '#7456e8' },
+  { icon: FaMusic, title: 'Music & Movement', text: 'Rhythm, songs and movement sessions that encourage joyful participation.', color: '#ef6c85' },
+  { icon: FaGlobe, title: 'Discovery', text: 'Hands-on science and nature projects that make curiosity part of every day.', color: '#4386d8' },
+  { icon: FaHandsHelping, title: 'Life Skills', text: 'Age-appropriate routines that support independence and kindness.', color: '#57a773' },
+];
 
-const SmoothSlider = () => {
-    const [currentView, setCurrentView] = useState(0); // Tracks which set of cards to display
-    const cards = [
-        { id: 1, ico: { faFacebook }, title: 'Sports class', para: 'Hic nesciut galisum aut dolorem aperaim eum soluta quo...', content: "Card 1" },
-        { id: 2, content: "Card 2" },
-        { id: 3, content: "Card 3" },
-        { id: 4, content: "Card 4" },
-        { id: 5, content: "Card 5" },
-        { id: 6, content: "Card 6" },
-    ];
+function Card({ limit }) {
+  const visibleCards = typeof limit === 'number' ? offerings.slice(0, limit) : offerings;
 
-    // Automatically slide every 3 seconds
-    useEffect(() => {
-        const autoSlide = setInterval(() => {
-            setCurrentView((prevView) => (prevView === 1 ? 0 : 1)); // Toggle between view 0 and 1
-        }, 3000);
+  return (
+    <div className="offering-grid">
+      {visibleCards.map(({ icon: Icon, title, text, color }) => (
+        <article className="offering-card" key={title}>
+          <div className="offering-icon" style={{ backgroundColor: `${color}18`, color }}>
+            <Icon aria-hidden="true" />
+          </div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
 
-        return () => clearInterval(autoSlide);
-    }, []);
-
-    // Get visible cards
-    const getVisibleCards = () => {
-        if (currentView === 0) {
-            return cards.slice(0, 3); // Show Cards 1, 2, 3
-        } else {
-            return cards.slice(3, 6); // Show Cards 4, 5, 6
-        }
-    };
-
-    return (
-        <div className="slider-container" style={{ textAlign: "center", margin: "20px auto", width: "80%" }}>
-            {/* Cards */}
-            <div
-                className="cards-wrapper"
-                style={{
-                    display: "flex",
-                    overflow: "hidden",
-                    position: "relative",
-                    height: "200px",
-                }}
-            >
-                <div
-                    className="cards"
-                    style={{
-                        display: "flex",
-                        transition: "transform 0.5s ease-in-out",
-                        transform: `translateX(-${currentView * 100}%)`,
-                    }}
-                >
-                    {cards.map((card) => (
-                        <div
-                            key={card.id}
-                            className="card"
-                            style={{
-                                minWidth: "35.33%",
-                                margin: "0 10px",
-                                padding: "20px",
-                                background: "#f8f9fa",
-                                borderRadius: "8px",
-                                boxShadow: "0 4px 6px rgba(0, 0, 0, 0.1)",
-                                textAlign: "center",
-                            }}
-                        >
-                            <div className="data_card">
-                                <FaPalette size={50} color="tomato" />
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            {/* Navigation Buttons */}
-            <div
-                className="navigation-buttons"
-                style={{
-                    display: "flex",
-                    justifyContent: "center",
-                    marginTop: "20px",
-                }}
-            >
-                <button
-                    onClick={() => setCurrentView(0)}
-                    style={{
-                        padding: "10px 20px",
-                        margin: "0 10px",
-                        background: currentView === 0 ? "#007bff" : "#6c757d",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: "4px",
-                        cursor: "pointer",
-                    }}
-                >
-                </button>
-                <button
-                    onClick={() => setCurrentView(1)}
-                    style={{
-                        padding: "10px 20px",
-                        margin: "0 10px",
-                        background: currentView === 1 ? "#007bff" : "#6c757d",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: "4px",
-                        cursor: "pointer",
-                    }}
-                >
-                </button>
-            </div>
-        </div>
-    );
-};
-
-export default SmoothSlider;
+export default Card;

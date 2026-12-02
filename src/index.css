@@ -1,22 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-.slider-container {
-  font-family: Arial, sans-serif;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.card {
-  font-size: 18px;
-  font-weight: bold;
+html {
+  scroll-behavior: smooth;
 }
 
-button {
-  transition: background 0.3s;
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'DM Sans', sans-serif;
+  color: #263238;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
 }
 
-button:hover {
-  background: #0056b3;
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
 }
